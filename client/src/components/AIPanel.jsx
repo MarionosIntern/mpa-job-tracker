@@ -23,9 +23,9 @@ export function AIPanel({ selectedJob }) {
           <button key={t} onClick={() => setTab(t)} style={{
             flex: 1, textAlign: 'center', padding: '6px 4px', borderRadius: 8,
             fontSize: 12, cursor: 'pointer', border: 'none',
-            background: tab === t ? 'var(--surface3)' : 'transparent',
-            color: tab === t ? 'var(--text)' : 'var(--text2)',
-            fontWeight: tab === t ? 500 : 400,
+            background: tab === t ? 'var(--accent-bg)' : 'transparent',
+            color: tab === t ? 'var(--accent-hover)' : 'var(--text2)',
+            fontWeight: tab === t ? 600 : 500,
             fontFamily: 'Instrument Sans, sans-serif',
             transition: 'all 0.15s',
           }}>{TAB_LABELS[t]}</button>
@@ -84,7 +84,7 @@ function MatchTab({ job }) {
   const score = job.score || 0;
   const circ = 2 * Math.PI * 38;
   const dash = (score / 100) * circ;
-  const color = score >= 80 ? '#4ade80' : score >= 60 ? '#e8c547' : '#f87171';
+  const color = score >= 80 ? '#16a34a' : score >= 60 ? '#d97706' : '#dc2626';
 
   async function run() {
     if (!resume.trim()) return;
@@ -112,7 +112,7 @@ Provide:
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '12px 0' }}>
         <div style={{ position: 'relative', width: 100, height: 100 }}>
           <svg width="100" height="100" viewBox="0 0 100 100" style={{ transform: 'rotate(-90deg)' }}>
-            <circle cx="50" cy="50" r="38" fill="none" stroke="var(--border2)" strokeWidth="7" />
+            <circle cx="50" cy="50" r="38" fill="none" strokeWidth="7" style={{ stroke: 'var(--surface3)' }} />
             <circle cx="50" cy="50" r="38" fill="none" stroke={color} strokeWidth="7"
               strokeDasharray={`${dash.toFixed(1)} ${circ.toFixed(1)}`} strokeLinecap="round" />
           </svg>
@@ -125,7 +125,7 @@ Provide:
 
       {(job.skills_match?.length > 0 || job.skills_gap?.length > 0) && (
         <div>
-          <div style={{ fontSize: 11, color: 'var(--text3)', marginBottom: 6 }}>SKILL BREAKDOWN</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text3)', marginBottom: 6 }}>Skill breakdown</div>
           {job.skills_match?.map(s => <SkillRow key={s} name={s} match />)}
           {job.skills_gap?.map(s => <SkillRow key={s} name={s} match={false} />)}
         </div>
@@ -147,7 +147,7 @@ function SkillRow({ name, match }) {
       <div style={{ flex: 1, fontSize: 12, color: 'var(--text2)' }}>{name}</div>
       <span style={{
         fontSize: 11, padding: '2px 8px', borderRadius: 20,
-        background: match ? 'rgba(74,222,128,0.12)' : 'rgba(248,113,113,0.12)',
+        background: match ? 'var(--green-bg)' : 'var(--red-bg)',
         color: match ? 'var(--green)' : 'var(--red)',
       }}>{match ? '✓ match' : 'gap'}</span>
     </div>
@@ -226,7 +226,7 @@ Make them specific to the role and company, not generic. Include at least one tr
 function Field({ label, children }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--text2)', textTransform: 'uppercase', letterSpacing: '0.6px' }}>{label}</div>
+      <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text2)' }}>{label}</div>
       {children}
     </div>
   );
@@ -236,8 +236,9 @@ function AIButton({ children, onClick, disabled }) {
   return (
     <button onClick={onClick} disabled={disabled} style={{
       display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-      background: disabled ? 'rgba(96,165,250,0.4)' : 'var(--accent)',
-      color: '#ffffff', border: 'none', borderRadius: 8,
+      background: disabled ? 'var(--accent-border)' : 'var(--accent)',
+      color: '#ffffff', border: 'none', borderRadius: 'var(--radius)',
+      boxShadow: disabled ? 'none' : '0 2px 8px rgba(124,58,237,0.3)',
       padding: '10px 16px', fontFamily: 'Instrument Sans, sans-serif',
       fontSize: 13, fontWeight: 600, cursor: disabled ? 'not-allowed' : 'pointer',
       transition: 'all 0.15s', width: '100%',

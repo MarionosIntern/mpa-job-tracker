@@ -1,7 +1,10 @@
 import React from 'react';
 
+// Escape first: model output is rendered as HTML, so pasted job text can't inject markup.
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 function formatText(t) {
-  return t
+  return esc(t)
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.*?)\*/g, '<em>$1</em>')
     .replace(/^#{1,3} (.+)$/gm, '<b>$1</b>')
@@ -25,12 +28,12 @@ export function AIOutput({ output, streaming, error }) {
       <div style={{
         background: 'var(--bg)',
         border: `1px solid ${streaming ? 'var(--accent)' : error ? 'var(--red)' : 'var(--border)'}`,
-        boxShadow: streaming ? '0 0 0 1px rgba(232,197,71,0.1)' : 'none',
+        boxShadow: streaming ? '0 0 0 3px var(--accent-bg)' : 'none',
         borderRadius: 'var(--radius)',
         padding: '12px',
         fontSize: '13px',
         lineHeight: 1.7,
-        color: error ? 'var(--red)' : 'var(--text2)',
+        color: error ? 'var(--red)' : 'var(--text)',
         minHeight: '60px',
         transition: 'border-color 0.2s',
       }}>
@@ -62,7 +65,7 @@ export function AIOutput({ output, streaming, error }) {
 }
 
 const actionBtnStyle = {
-  fontSize: 11, padding: '3px 8px', borderRadius: 6,
-  border: '1px solid var(--border2)', background: 'transparent',
+  fontSize: 12, padding: '3px 10px', borderRadius: 999,
+  border: '1px solid var(--border2)', background: 'var(--surface)',
   color: 'var(--text2)', cursor: 'pointer',
 };

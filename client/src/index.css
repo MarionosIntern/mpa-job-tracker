@@ -1,22 +1,50 @@
-:root {
-  --text: #9ca3af;
-  --text-h: #f3f4f6;
-  --bg: #16171d;
-  --surface: #1c1d25;
-  --border: #2e303a;
-  --code-bg: #1f2028;
-  --accent: #c084fc;
-  --accent-bg: rgba(192, 132, 252, 0.15);
-  --accent-border: rgba(192, 132, 252, 0.5);
-  --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px,
-    rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap');
 
-  --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+:root {
+  /* Surfaces */
+  --bg: #f8f6ff;          /* page: faint lavender white */
+  --surface: #ffffff;     /* cards, panels */
+  --surface2: #f1edfd;    /* hover fills, pills, inputs on white */
+  --surface3: #ebe5fb;    /* active tab, ring track, count badges */
+  --border: #e6e0f6;
+  --border2: #d3c9ee;
+
+  /* Text */
+  --ink: #1f1a33;
+  --text: #2b2542;        /* body */
+  --text-h: #1f1a33;      /* headings */
+  --text2: #5b5578;       /* secondary */
+  --text3: #7d7899;       /* muted (4.5:1 on white) */
+
+  /* Purple accent */
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-bg: #f0e9ff;
+  --accent-border: #c4a9fa;
+  --accent-ink: #ffffff;
+
+  /* Status colors, tuned for a light background */
+  --blue: #1d4ed8;   --blue-bg: #e8effe;
+  --green: #15803d;  --green-bg: #e3f6ea;
+  --yellow: #a16207; --yellow-bg: #fcf1d4;
+  --amber: #a16207;  --amber-bg: #fcf1d4;
+  --orange: #c2410c; --orange-bg: #fdebdd;
+  --red: #b91c1c;    --red-bg: #fde8e8;
+  --purple: #7c3aed; --purple-bg: #f0e9ff;
+
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow: 0 1px 2px rgba(60, 30, 120, 0.06), 0 4px 14px rgba(60, 30, 120, 0.08);
+  --shadow-lg: 0 12px 40px rgba(60, 30, 120, 0.18);
+  --code-bg: #f1edfd;
+
+  --sans: 'Instrument Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --brand: 'Nunito', 'Varela Round', system-ui, sans-serif;
+  --mono: 'DM Mono', ui-monospace, Consolas, monospace;
   --heading: var(--sans);
-  --mono: ui-monospace, Consolas, monospace;
 
   font: 15px/1.5 var(--sans);
-  color-scheme: dark;
+  color-scheme: light;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -27,55 +55,36 @@
 
 *,
 *::before,
-*::after {
-  box-sizing: border-box;
-}
+*::after { box-sizing: border-box; }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
-}
+body { margin: 0; min-height: 100vh; background: var(--bg); }
 
-#root {
-  width: 100%;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-}
+#root { width: 100%; min-height: 100svh; display: flex; flex-direction: column; text-align: left; }
 
-h1, h2, h3 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-  margin: 0 0 8px;
-}
-
+h1, h2, h3 { font-family: var(--heading); font-weight: 600; color: var(--text-h); margin: 0 0 8px; }
 p { margin: 0; }
 
 code {
-  font-family: var(--mono);
-  font-size: 14px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: var(--code-bg);
-  color: var(--text-h);
+  font-family: var(--mono); font-size: 13px; padding: 2px 6px; border-radius: 6px;
+  background: var(--code-bg); color: var(--accent-hover);
 }
 
 input, textarea, select {
-  font: inherit;
-  color: var(--text-h);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 8px 10px;
+  font: inherit; color: var(--text-h); background: var(--surface);
+  border: 1px solid var(--border2); border-radius: var(--radius); padding: 9px 12px;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
-
+input::placeholder, textarea::placeholder { color: var(--text3); }
 input:focus, textarea:focus, select:focus {
-  outline: 2px solid var(--accent-border);
-  outline-offset: 1px;
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg);
 }
 
-/* Thin dark scrollbars */
-* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--accent-bg); color: var(--accent-hover); }
+
+* { scrollbar-width: thin; scrollbar-color: var(--border2) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
